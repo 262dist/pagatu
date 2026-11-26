@@ -9,6 +9,8 @@ Esta sesión no agrega contenido ni rúbrica nueva: es la continuación de [S15]
 
 No hay un segundo producto ni una segunda rúbrica: todo lo evaluado aquí sigue siendo el mismo [`u3-producto.md`](../proyecto-sello/u3-producto.md) de S15, con la misma rúbrica.
 
+**Práctica del examen práctico:** el examen final práctico consiste en crear, sobre tu propio proyecto, un microservicio nuevo que se registra en Eureka, se conecta por Kafka, resuelve una saga dentro de sí mismo y se muestra como activo o caído en Grafana. Para prepararte, desarrolla completa la [variante de práctica (notificaciones)](../examenes/examen-final-practico-v4-notificacion.md) en tu proyecto; el día del examen tendrás una variante distinta con la misma estructura.
+
 ## 2. Para equipos o integrantes pendientes de sustentar
 
 Repite exactamente la secuencia de la sección 4 de [S15](S15_Evaluacion_Unidad_3.md#4-sustentacion-del-producto-final) — video pitch o introducción, exposición técnica, demostración en vivo y preguntas individuales — y responde a la evaluación teórico-práctica de la sección 3 de esa misma guía, sobre S13-S14.
