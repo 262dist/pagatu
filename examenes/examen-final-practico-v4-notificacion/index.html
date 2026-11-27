@@ -1617,79 +1617,79 @@
 <tbody>
 <tr>
 <td>1</td>
-<td>Base de datos y migración</td>
+<td>Postgres y migración <code>V1__crear_notificaciones.sql</code></td>
 <td>1</td>
 <td></td>
 </tr>
 <tr>
 <td>1</td>
-<td>Configuración centralizada y Eureka</td>
+<td>Config Server y Eureka de <code>&lt;tunombre&gt;-notificacion-ms</code></td>
 <td>1</td>
 <td></td>
 </tr>
 <tr>
 <td>1</td>
-<td>Ruta del Gateway y <code>permitAll</code></td>
+<td>Ruta del Gateway y <code>permitAll</code> para <code>/api/v1/notificaciones</code></td>
 <td>1</td>
 <td></td>
 </tr>
 <tr>
 <td>2</td>
-<td>Configuración de Kafka y grupo estable</td>
+<td>Configuración de Kafka y grupo <code>&lt;tunombre&gt;-notificacion-ms</code> estable</td>
 <td>3</td>
 <td></td>
 </tr>
 <tr>
 <td>2</td>
-<td>Topic y mensaje en Kafka UI</td>
+<td>Topic <code>notificacion-eventos</code> y mensaje <code>notificacion.solicitada</code> en Kafka UI</td>
 <td>2</td>
 <td></td>
 </tr>
 <tr>
 <td>3</td>
-<td>Camino feliz</td>
+<td>Camino feliz: el registro llega a <code>ENVIADA</code></td>
 <td>2</td>
 <td></td>
 </tr>
 <tr>
 <td>3</td>
-<td>Idempotencia (una sola fila)</td>
+<td>Idempotencia: una sola fila en <code>notificaciones</code></td>
 <td>1</td>
 <td></td>
 </tr>
 <tr>
 <td>3</td>
-<td>Compensación</td>
+<td>Compensación: INVALIDO deja <code>CANCELADA</code></td>
 <td>3</td>
 <td></td>
 </tr>
 <tr>
 <td>4</td>
-<td>Target UP en Prometheus</td>
+<td>Target UP de <code>&lt;tunombre&gt;-notificacion-ms</code> en Prometheus</td>
 <td>1</td>
 <td></td>
 </tr>
 <tr>
 <td>4</td>
-<td>Consulta del panel</td>
+<td>Consulta del panel para <code>&lt;tunombre&gt;-notificacion-ms</code></td>
 <td>2</td>
 <td></td>
 </tr>
 <tr>
 <td>4</td>
-<td>Mapeo ACTIVO / CAÍDO</td>
+<td>Mapeo ACTIVO / CAÍDO de <code>&lt;tunombre&gt;-notificacion-ms</code></td>
 <td>1</td>
 <td></td>
 </tr>
 <tr>
 <td>4</td>
-<td>Apagar: el panel marca CAÍDO</td>
+<td>Apagar <code>&lt;tunombre&gt;-notificacion-ms</code>: el panel marca CAÍDO</td>
 <td>1</td>
 <td></td>
 </tr>
 <tr>
 <td>4</td>
-<td>Encender: el panel marca ACTIVO</td>
+<td>Encender <code>&lt;tunombre&gt;-notificacion-ms</code>: el panel marca ACTIVO</td>
 <td>1</td>
 <td></td>
 </tr>
