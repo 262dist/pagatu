@@ -1,0 +1,1824 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://262dist.github.io/pagatu/examenes/examen-final-practico-v1-envio/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>Pagatu - Examen final práctico de Distribuidas — Variante 1: <tunombre>-envio-ms</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#examen-final-practico-de-distribuidas-variante-1-tunombre-envio-ms" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Pagatu" class="md-header__button md-logo" aria-label="Pagatu" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Pagatu
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Examen final práctico de Distribuidas — Variante 1: &lt;tunombre&gt;-envio-ms
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/262dist/pagatu" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    262dist/pagatu
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Pagatu" class="md-nav__button md-logo" aria-label="Pagatu" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Pagatu
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/262dist/pagatu" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    262dist/pagatu
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de Proyecto Sello
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guía de Proyecto Sello
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía del proyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/brief/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brief técnico (plantilla)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/u1-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto U1 (plantilla-ejemplo)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/u2-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto U2 (plantilla-ejemplo)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/u3-producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Producto U3 / Producto Final (plantilla-ejemplo)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/matriz-competencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de competencias (ICACIT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/alcance-microservicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alcance por microservicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/acad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema académico (referencia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proyecto-sello/produccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema de producción y comercialización (referencia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Silabos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../silabo_dist_2026_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabo 2026-1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../silabo_dist_2026_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Silabo 2026-2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I. Sistema distribuido base orientado a producción
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    I. Sistema distribuido base orientado a producción
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sesiones/S01_Construccion_Servicio_Base/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 - Construcción de un servicio base para un sistema distribuido
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sesiones/S02_Configuracion_Centralizada_Ambientes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 - Gestión centralizada de configuración y ambientes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sesiones/S03_Registro_Descubrimiento_Ejecucion_Concurrente/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 - Registro, descubrimiento y ejecución concurrente de servicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sesiones/S04_Punto_Unico_Acceso_Distribucion_Trafico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 - Punto único de acceso y distribución de tráfico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sesiones/S05_Evaluacion_Unidad_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 - Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    II. Sistema distribuido robusto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    II. Sistema distribuido robusto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sesiones/S06_Comunicacion_Sincrona_Resiliente/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 - Comunicación síncrona resiliente entre servicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sesiones/S07_Seguridad_Distribuida_Control_Acceso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 - Seguridad distribuida y control de acceso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sesiones/S07b_Seguridad_Distribuida_Keycloak/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7b - Seguridad distribuida con Keycloak
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sesiones/S08_Mensajeria_Asincrona_Entre_Servicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 - Mensajería asíncrona entre servicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sesiones/S09_Consistencia_Distribuida_Procesos_Negocio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 - Consistencia distribuida en procesos de negocio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sesiones/S10_Observabilidad_Diagnostico_Sistemas_Distribuidos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 - Observabilidad y diagnóstico de sistemas distribuidos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sesiones/S11_Integracion_Cliente_Frontend_Angular_Keycloak/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S11 - Integración del cliente (frontend Angular con Keycloak)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sesiones/S12_Evaluacion_Unidad_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S12 - Evaluación de la Unidad II
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    III. Validación y consolidación del producto del curso
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    III. Validación y consolidación del producto del curso
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sesiones/S13_Validacion_End_to_End_Producto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S13 - Validación end-to-end del producto del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sesiones/S14_Revision_Tecnica_Estabilizacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S14 - Revisión técnica y estabilización del producto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sesiones/S15_Evaluacion_Unidad_3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S15 - Evaluación de la Unidad III
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sesiones/S16_Continuacion_Evaluacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S16 - Continuación de la evaluación de la Unidad III
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-proposito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Propósito
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-reglas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Reglas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-que-construyes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Qué construyes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-preguntas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Preguntas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Preguntas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pregunta-1-base-del-microservicio-3-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pregunta 1 — Base del microservicio (3 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pregunta-2-kafka-5-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pregunta 2 — Kafka (5 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pregunta-3-saga-6-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pregunta 3 — Saga (6 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pregunta-4-grafana-6-puntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pregunta 4 — Grafana (6 puntos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-calificacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Calificación
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="examen-final-practico-de-distribuidas-variante-1-tunombre-envio-ms">Examen final práctico de Distribuidas — Variante 1: <code>&lt;tunombre&gt;-envio-ms</code><a class="headerlink" href="#examen-final-practico-de-distribuidas-variante-1-tunombre-envio-ms" title="Permanent link">&para;</a></h1>
+<h2 id="1-proposito">1. Propósito<a class="headerlink" href="#1-proposito" title="Permanent link">&para;</a></h2>
+<p>Demuestras que sabes <strong>sumar un microservicio nuevo a un sistema distribuido que ya funciona</strong>: lo registras, lo conectas por Kafka, lo haces tolerante a fallos con una saga y compruebas desde Grafana si está activo o caído. Lo creas desde cero, pequeño y con un comportamiento acotado, y lo haces funcionar de punta a punta.</p>
+<h2 id="2-reglas">2. Reglas<a class="headerlink" href="#2-reglas" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Duración:</strong> 100 minutos. <strong>Puntaje:</strong> 20 puntos. <strong>Sin IA.</strong></li>
+<li><strong>Se construye sobre tu proyecto grupal</strong>, no sobre <code>pagatu</code>: usas el Config Server, Eureka, Gateway, Kafka, Prometheus y Grafana de tu propio sistema. Los puertos de este documento son los de referencia de <code>pagatu</code>; cámbialos por los de tu proyecto si son distintos.</li>
+<li><strong>El nombre lleva tu nombre.</strong> <code>&lt;tunombre&gt;</code> es tu nombre y apellido en minúsculas, sin tildes ni espacios (por ejemplo <code>angelsullon</code>). El artefacto, <code>spring.application.name</code>, el archivo del Config Server, la ruta del Gateway, el <code>group-id</code> y el contenedor de Postgres usan ese prefijo. Un microservicio sin tu nombre no se califica.</li>
+<li><strong>Sin seguridad:</strong> el examen no usa Keycloak ni JWT. Tu microservicio no lleva Spring Security.</li>
+<li>Tu microservicio nuevo <strong>no depende de ningún otro microservicio</strong> del sistema: la saga ocurre dentro de él, usando Kafka como bus.</li>
+<li>Un ítem se califica <strong>funcionando en vivo</strong>. Si no lo puedes demostrar funcionando, vale 0.</li>
+<li>Al terminar, el docente pasa por tu equipo y revisa cada ítem en vivo (Tabla 4).</li>
+</ul>
+<h2 id="3-que-construyes">3. Qué construyes<a class="headerlink" href="#3-que-construyes" title="Permanent link">&para;</a></h2>
+<p>No recibes código. Creas el microservicio <code>&lt;tunombre&gt;-envio-ms</code> <strong>desde cero</strong> dentro de tu proyecto, igual que creaste los demás: desde Spring Initializr, con las dependencias que usan tus otros microservicios más Spring for Apache Kafka. Es pequeño: una entidad, un repositorio, un controlador, un productor y un consumidor.</p>
+<p><strong>Comportamiento que debe cumplir:</strong></p>
+<ol>
+<li><code>POST /api/v1/envios</code> recibe los datos, publica el evento <code>envio.solicitado</code> en el topic (con la <code>referencia</code> como llave del mensaje) y responde <code>202 Accepted</code>. No guarda nada todavía.</li>
+<li>El consumidor del mismo microservicio recibe <code>envio.solicitado</code> y registra la fila en estado <code>PENDIENTE</code>. Si esa <code>referencia</code> ya existe, ignora el mensaje.</li>
+<li>Si el dato cumple el disparador de fallo (Tabla 2), la compensación deja la fila en <code>CANCELADO</code> y publica <code>envio.fallido</code>. Si no, la deja en <code>DESPACHADO</code> y publica <code>envio.despachado</code>.</li>
+<li><code>GET /api/v1/envios</code> lista las filas con su estado.</li>
+</ol>
+<p><strong>Tabla 1. Datos que debes usar</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombre del microservicio (<code>spring.application.name</code> y artefacto de Initializr)</td>
+<td><code>&lt;tunombre&gt;-envio-ms</code></td>
+</tr>
+<tr>
+<td>Puerto del microservicio</td>
+<td><code>8087</code> (referencial)</td>
+</tr>
+<tr>
+<td>Base de datos PostgreSQL</td>
+<td><code>pagatu_envio_db</code> (usuario <code>pagatu</code>, clave <code>pagatu</code>), puerto de host <code>15436</code> (referencial)</td>
+</tr>
+<tr>
+<td>Topic de Kafka</td>
+<td><code>envio-eventos</code></td>
+</tr>
+<tr>
+<td><code>group-id</code> del consumidor</td>
+<td><code>&lt;tunombre&gt;-envio-ms</code></td>
+</tr>
+<tr>
+<td>Clase del evento (la creas tú, en el paquete de tu ms)</td>
+<td><code>EnvioEvento</code>, con <code>tipo</code>, <code>referencia</code> y los campos del <code>POST</code></td>
+</tr>
+<tr>
+<td>Ruta del recurso</td>
+<td><code>/api/v1/envios</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figura 1. Saga dentro de <code>&lt;tunombre&gt;-envio-ms</code></strong></p>
+<pre class="mermaid"><code>flowchart TB
+    A["POST /api/v1/envios"] --&gt;|"202 Accepted"| B["Productor publica&lt;br/&gt;envio.solicitado"]
+    B --&gt; K[("Topic envio-eventos")]
+    K --&gt; C["Consumidor del mismo ms&lt;br/&gt;registra en PENDIENTE"]
+    C --&gt;|"dato válido"| D["DESPACHADO&lt;br/&gt;publica envio.despachado"]
+    C --&gt;|"cumple el disparador de fallo"| E["Compensación: CANCELADO&lt;br/&gt;publica envio.fallido"]
+    D --&gt; K
+    E --&gt; K</code></pre>
+<p><strong>Tabla 2. Estados, eventos y disparador de fallo</strong></p>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evento de entrada</td>
+<td><code>envio.solicitado</code></td>
+</tr>
+<tr>
+<td>Estado inicial</td>
+<td><code>PENDIENTE</code></td>
+</tr>
+<tr>
+<td>Camino feliz</td>
+<td><code>DESPACHADO</code> y evento <code>envio.despachado</code></td>
+</tr>
+<tr>
+<td>Camino de fallo (compensación)</td>
+<td><code>CANCELADO</code> y evento <code>envio.fallido</code></td>
+</tr>
+<tr>
+<td>Falla cuando</td>
+<td><code>destino</code> es exactamente <code>SIN_COBERTURA</code></td>
+</tr>
+</tbody>
+</table>
+<p>El <code>POST</code> válido recibe, por ejemplo:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"referencia"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ENV-001"</span><span class="p">,</span><span class="w"> </span><span class="nt">"destino"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Av. Lima 123"</span><span class="p">,</span><span class="w"> </span><span class="nt">"peso"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.5</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>y el que dispara el fallo:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"referencia"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ENV-002"</span><span class="p">,</span><span class="w"> </span><span class="nt">"destino"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SIN_COBERTURA"</span><span class="p">,</span><span class="w"> </span><span class="nt">"peso"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.5</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>La respuesta es <code>202 Accepted</code>: el resultado final se consulta con <code>GET /api/v1/envios</code> unos segundos después. Las pruebas de la saga las haces <strong>directo al puerto del microservicio</strong> (<code>http://localhost:8087</code>); solo el ítem del Gateway usa el Gateway.</p>
+<h2 id="4-preguntas">4. Preguntas<a class="headerlink" href="#4-preguntas" title="Permanent link">&para;</a></h2>
+<h3 id="pregunta-1-base-del-microservicio-3-puntos">Pregunta 1 — Base del microservicio (3 puntos)<a class="headerlink" href="#pregunta-1-base-del-microservicio-3-puntos" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Base de datos (1 pto).</strong> Levanta un contenedor PostgreSQL propio (<code>compose-dev.yml</code>, contenedor <code>&lt;tunombre&gt;-postgres-envio-dev</code>, puerto de host <code>15436</code>) y crea la migración Flyway <code>V1__crear_envios.sql</code> en <code>src/main/resources/db/migration</code>. Pega este script dentro de ese archivo; al arrancar el ms, Flyway crea la tabla <code>envios</code>:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">envios</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w">           </span><span class="nb">BIGINT</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">referencia</span><span class="w">   </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">destino</span><span class="w">      </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">120</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">peso</span><span class="w">         </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">estado</span><span class="w">       </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">creado_en</span><span class="w">    </span><span class="k">TIMESTAMP</span><span class="w">   </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">,</span>
+<span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">uk_envios_referencia</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="p">(</span><span class="n">referencia</span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div>
+<p>La restricción <code>UNIQUE</code> sobre <code>referencia</code> es la que evita filas duplicadas en la Pregunta 3.
+2. <strong>Configuración centralizada y registro (1 pto).</strong> Crea <code>&lt;tunombre&gt;-envio-ms-dev.yml</code> en el repositorio del Config Server con el puerto, el datasource, <code>ddl-auto: validate</code>, Flyway, la exposición de Actuator (<code>health,info,metrics,prometheus</code>) y Eureka (<code>hostname: localhost</code>). El microservicio que creaste arranca leyendo ese archivo y aparece en el panel de Eureka.
+3. <strong>Gateway (1 pto).</strong> Agrega la ruta <code>lb://&lt;tunombre&gt;-envio-ms</code> con <code>Path=/api/v1/envios/**</code>. Como el examen no usa Keycloak, permite esa ruta en la configuración de seguridad del Gateway (<code>permitAll</code> para <code>/api/v1/envios/**</code>, antes de la regla que autentica el resto). Un <code>GET /api/v1/envios</code> por el Gateway, sin token, responde <code>200</code>.</p>
+<h3 id="pregunta-2-kafka-5-puntos">Pregunta 2 — Kafka (5 puntos)<a class="headerlink" href="#pregunta-2-kafka-5-puntos" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Configuración de Kafka (3 ptos).</strong> En <code>&lt;tunombre&gt;-envio-ms-dev.yml</code> agrega <code>spring.kafka</code>: servidor de arranque, serializador de la llave y del valor del productor, <code>group-id</code> del consumidor, <code>auto-offset-reset</code>, deserializador del valor con <code>ErrorHandlingDeserializer</code>, tipo por defecto y paquete confiable de tu clase <code>EnvioEvento</code>, y el nombre del topic en la propiedad <code>app.kafka.topic.eventos</code>. En Kafka UI el grupo <code>&lt;tunombre&gt;-envio-ms</code> aparece en estado <strong>Stable</strong>.</li>
+<li><strong>Topic y mensaje (2 ptos).</strong> El Kafka de este entorno <strong>no crea topics automáticamente</strong>: créalo (<code>envio-eventos</code>) desde Kafka UI o por comando. Haz el <code>POST</code> válido de la Tabla 2 y muestra en Kafka UI el mensaje <code>envio.solicitado</code> dentro del topic.</li>
+</ol>
+<h3 id="pregunta-3-saga-6-puntos">Pregunta 3 — Saga (6 puntos)<a class="headerlink" href="#pregunta-3-saga-6-puntos" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Camino feliz e idempotencia (3 ptos: 2 + 1).</strong> Con el <code>POST</code> válido, <code>GET /api/v1/envios</code> muestra el registro en <code>DESPACHADO</code>. Después, desde Kafka UI, vuelve a producir en el topic el mismo mensaje <code>envio.solicitado</code> (misma <code>referencia</code>): la tabla <code>envios</code> sigue teniendo <strong>una sola fila</strong> para esa referencia.</li>
+<li><strong>Compensación (3 ptos).</strong> Con el <code>POST</code> que dispara el fallo, el registro queda en <code>CANCELADO</code> y en Kafka UI se ve el mensaje <code>envio.fallido</code>. El microservicio no se cae ni deja el registro en <code>PENDIENTE</code>.</li>
+</ol>
+<h3 id="pregunta-4-grafana-6-puntos">Pregunta 4 — Grafana (6 puntos)<a class="headerlink" href="#pregunta-4-grafana-6-puntos" title="Permanent link">&para;</a></h3>
+<p>Tu objetivo es un panel que dice <strong>ACTIVO</strong> o <strong>CAÍDO</strong> según el estado de <code>&lt;tunombre&gt;-envio-ms</code>.</p>
+<p><strong>Figura 2. Prototipo del panel</strong></p>
+<div class="highlight"><pre><span></span><code>+----------------------------------+
+| Estado de &lt;tunombre&gt;-envio-ms    |
++----------------------------------+
+|                                  |
+|              ACTIVO              |
+|          (fondo verde)           |
+|                                  |
++----------------------------------+
+</code></pre></div>
+<ol>
+<li><strong>Prometheus ve el microservicio (1 pto).</strong> En la página <em>Targets</em> de Prometheus, <code>&lt;tunombre&gt;-envio-ms</code> aparece en estado <strong>UP</strong>. No lo configuras: Prometheus lo descubre solo por Eureka; compruébalo.</li>
+<li><strong>Consulta del panel (2 ptos).</strong> En Grafana crea un panel de tipo <strong>Stat</strong> con la fuente Prometheus y una consulta que devuelva <code>1</code> cuando el microservicio está arriba y <code>0</code> cuando no. Eureka escribe el nombre de la aplicación en mayúsculas, así que compara sin distinguir mayúsculas:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>max(up{application=~"(?i)&lt;tunombre&gt;-envio-ms"}) or vector(0)
+</code></pre></div>
+<ol>
+<li><strong>Mapeo de valores (1 pto).</strong> <code>1</code> se muestra como <strong>ACTIVO</strong> en verde y <code>0</code> como <strong>CAÍDO</strong> en rojo (<em>Value mappings</em> y color del panel).</li>
+<li><strong>Apagar (1 pto).</strong> Detén <code>&lt;tunombre&gt;-envio-ms</code>: el panel pasa a <strong>CAÍDO</strong>. Puede tardar hasta 2 minutos, porque Eureka retiene la instancia un tiempo antes de olvidarla.</li>
+<li><strong>Encender (1 pto).</strong> Vuelve a iniciar <code>&lt;tunombre&gt;-envio-ms</code>: el panel regresa a <strong>ACTIVO</strong>.</li>
+</ol>
+<h2 id="5-calificacion">5. Calificación<a class="headerlink" href="#5-calificacion" title="Permanent link">&para;</a></h2>
+<p><strong>Tabla 3. Puntaje por ítem</strong></p>
+<table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Ítem</th>
+<th>Puntos</th>
+<th>Puntaje obtenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Postgres y migración <code>V1__crear_envios.sql</code></td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Config Server y Eureka de <code>&lt;tunombre&gt;-envio-ms</code></td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Ruta del Gateway y <code>permitAll</code> para <code>/api/v1/envios</code></td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Configuración de Kafka y grupo <code>&lt;tunombre&gt;-envio-ms</code> estable</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Topic <code>envio-eventos</code> y mensaje <code>envio.solicitado</code> en Kafka UI</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Camino feliz: el registro llega a <code>DESPACHADO</code></td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Idempotencia: una sola fila en <code>envios</code></td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Compensación: SIN_COBERTURA deja <code>CANCELADO</code></td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Target UP de <code>&lt;tunombre&gt;-envio-ms</code> en Prometheus</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Consulta del panel para <code>&lt;tunombre&gt;-envio-ms</code></td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Mapeo ACTIVO / CAÍDO de <code>&lt;tunombre&gt;-envio-ms</code></td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Apagar <code>&lt;tunombre&gt;-envio-ms</code>: el panel marca CAÍDO</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Encender <code>&lt;tunombre&gt;-envio-ms</code>: el panel marca ACTIVO</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total</strong></td>
+<td><strong>20</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Los ítems de apagar y encender solo se califican si la consulta del panel funciona; si no, valen 0 sin descontar otra vez el mismo error.</p>
+<p><strong>Tabla 4. Qué revisa el docente en vivo</strong></p>
+<table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Qué mira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>docker ps</code>, el archivo <code>&lt;tunombre&gt;-envio-ms-dev.yml</code>, el panel de Eureka y la llamada por el Gateway</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Kafka UI: el grupo <code>&lt;tunombre&gt;-envio-ms</code>, el topic <code>envio-eventos</code> y el mensaje <code>envio.solicitado</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>La tabla <code>envios</code> y los mensajes del topic en Kafka UI, con el <code>POST</code> válido, el repetido y el de fallo</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Prometheus (<em>Targets</em>) y el panel de Grafana con el microservicio encendido, apagado y otra vez encendido</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tabla 5. Tiempo sugerido</strong></p>
+<table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Minutos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Base</td>
+<td>10</td>
+</tr>
+<tr>
+<td>2 Kafka</td>
+<td>20</td>
+</tr>
+<tr>
+<td>3 Saga</td>
+<td>25</td>
+</tr>
+<tr>
+<td>4 Grafana</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Margen y revisión en vivo</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
