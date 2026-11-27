@@ -85,8 +85,9 @@ test-output/
 secrets/
 .blackboxcli/
 
-# Distribuidas: examen final práctico. Solo se versiona la variante de práctica (notificación):
-# su enunciado y su ficha. Las variantes de examen (envío, fidelidad, reserva) no se suben nunca.
+# Distribuidas: examen final práctico. Se versionan los 4 enunciados (.md) y la ficha de la
+# variante de práctica (notificación). Las fichas Word de envío, fidelidad y reserva no se suben.
 docs/examenes/*
 !docs/examenes/*notificacion*
+!docs/examenes/examen-final-practico-v*.md
 docs/examenes/~$*

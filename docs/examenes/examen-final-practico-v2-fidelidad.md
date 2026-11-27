@@ -1,0 +1,177 @@
+# Examen final práctico de Distribuidas — Variante 2: `<tunombre>-fidelidad-ms`
+
+## 1. Propósito
+
+Demuestras que sabes **sumar un microservicio nuevo a un sistema distribuido que ya funciona**: lo registras, lo conectas por Kafka, lo haces tolerante a fallos con una saga y compruebas desde Grafana si está activo o caído. Lo creas desde cero, pequeño y con un comportamiento acotado, y lo haces funcionar de punta a punta.
+
+## 2. Reglas
+
+- **Duración:** 100 minutos. **Puntaje:** 20 puntos. **Sin IA.**
+- **Se construye sobre tu proyecto grupal**, no sobre `pagatu`: usas el Config Server, Eureka, Gateway, Kafka, Prometheus y Grafana de tu propio sistema. Los puertos de este documento son los de referencia de `pagatu`; cámbialos por los de tu proyecto si son distintos.
+- **El nombre lleva tu nombre.** `<tunombre>` es tu nombre y apellido en minúsculas, sin tildes ni espacios (por ejemplo `angelsullon`). El artefacto, `spring.application.name`, el archivo del Config Server, la ruta del Gateway, el `group-id` y el contenedor de Postgres usan ese prefijo. Un microservicio sin tu nombre no se califica.
+- **Sin seguridad:** el examen no usa Keycloak ni JWT. Tu microservicio no lleva Spring Security.
+- Tu microservicio nuevo **no depende de ningún otro microservicio** del sistema: la saga ocurre dentro de él, usando Kafka como bus.
+- Un ítem se califica **funcionando en vivo**. Si no lo puedes demostrar funcionando, vale 0.
+- Al terminar, el docente pasa por tu equipo y revisa cada ítem en vivo (Tabla 4).
+
+## 3. Qué construyes
+
+No recibes código. Creas el microservicio `<tunombre>-fidelidad-ms` **desde cero** dentro de tu proyecto, igual que creaste los demás: desde Spring Initializr, con las dependencias que usan tus otros microservicios más Spring for Apache Kafka. Es pequeño: una entidad, un repositorio, un controlador, un productor y un consumidor.
+
+**Comportamiento que debe cumplir:**
+
+1. `POST /api/v1/puntos` recibe los datos, publica el evento `puntos.solicitados` en el topic (con la `referencia` como llave del mensaje) y responde `202 Accepted`. No guarda nada todavía.
+2. El consumidor del mismo microservicio recibe `puntos.solicitados` y registra la fila en estado `PENDIENTE`. Si esa `referencia` ya existe, ignora el mensaje.
+3. Si el dato cumple el disparador de fallo (Tabla 2), la compensación deja la fila en `CANCELADO` y publica `puntos.fallidos`. Si no, la deja en `ACREDITADO` y publica `puntos.acreditados`.
+4. `GET /api/v1/puntos` lista las filas con su estado.
+
+**Tabla 1. Datos que debes usar**
+
+| Dato | Valor |
+|---|---|
+| Nombre del microservicio (`spring.application.name` y artefacto de Initializr) | `<tunombre>-fidelidad-ms` |
+| Puerto del microservicio | `8089` (referencial) |
+| Base de datos PostgreSQL | `pagatu_fidelidad_db` (usuario `pagatu`, clave `pagatu`), puerto de host `15438` (referencial) |
+| Topic de Kafka | `fidelidad-eventos` |
+| `group-id` del consumidor | `<tunombre>-fidelidad-ms` |
+| Clase del evento (la creas tú, en el paquete de tu ms) | `PuntosEvento`, con `tipo`, `referencia` y los campos del `POST` |
+| Ruta del recurso | `/api/v1/puntos` |
+
+**Figura 1. Saga dentro de `<tunombre>-fidelidad-ms`**
+
+```mermaid
+flowchart TB
+    A["POST /api/v1/puntos"] -->|"202 Accepted"| B["Productor publica<br/>puntos.solicitados"]
+    B --> K[("Topic fidelidad-eventos")]
+    K --> C["Consumidor del mismo ms<br/>registra en PENDIENTE"]
+    C -->|"dato válido"| D["ACREDITADO<br/>publica puntos.acreditados"]
+    C -->|"cumple el disparador de fallo"| E["Compensación: CANCELADO<br/>publica puntos.fallidos"]
+    D --> K
+    E --> K
+```
+
+**Tabla 2. Estados, eventos y disparador de fallo**
+
+| Concepto | Valor |
+|---|---|
+| Evento de entrada | `puntos.solicitados` |
+| Estado inicial | `PENDIENTE` |
+| Camino feliz | `ACREDITADO` y evento `puntos.acreditados` |
+| Camino de fallo (compensación) | `CANCELADO` y evento `puntos.fallidos` |
+| Falla cuando | `puntos` es mayor que `1000` |
+
+El `POST` válido recibe, por ejemplo:
+
+```json
+{ "referencia": "PTS-001", "clienteRef": "CLI-10", "puntos": 150 }
+```
+
+y el que dispara el fallo:
+
+```json
+{ "referencia": "PTS-002", "clienteRef": "CLI-10", "puntos": 1500 }
+```
+
+La respuesta es `202 Accepted`: el resultado final se consulta con `GET /api/v1/puntos` unos segundos después. Las pruebas de la saga las haces **directo al puerto del microservicio** (`http://localhost:8089`); solo el ítem del Gateway usa el Gateway.
+
+## 4. Preguntas
+
+### Pregunta 1 — Base del microservicio (3 puntos)
+
+1. **Base de datos (1 pto).** Levanta un contenedor PostgreSQL propio (`compose-dev.yml`, contenedor `<tunombre>-postgres-fidelidad-dev`, puerto de host `15438`) y crea la migración Flyway `V1__crear_puntos.sql` en `src/main/resources/db/migration`. Pega este script dentro de ese archivo; al arrancar el ms, Flyway crea la tabla `puntos`:
+
+   ```sql
+   CREATE TABLE puntos (
+       id           BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+       referencia   VARCHAR(40) NOT NULL,
+       cliente_ref  VARCHAR(40) NOT NULL,
+       puntos       INTEGER NOT NULL,
+       estado       VARCHAR(20) NOT NULL,
+       creado_en    TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP,
+       CONSTRAINT uk_puntos_referencia UNIQUE (referencia)
+   );
+   ```
+
+   La restricción `UNIQUE` sobre `referencia` es la que evita filas duplicadas en la Pregunta 3.
+2. **Configuración centralizada y registro (1 pto).** Crea `<tunombre>-fidelidad-ms-dev.yml` en el repositorio del Config Server con el puerto, el datasource, `ddl-auto: validate`, Flyway, la exposición de Actuator (`health,info,metrics,prometheus`) y Eureka (`hostname: localhost`). El microservicio que creaste arranca leyendo ese archivo y aparece en el panel de Eureka.
+3. **Gateway (1 pto).** Agrega la ruta `lb://<tunombre>-fidelidad-ms` con `Path=/api/v1/puntos/**`. Como el examen no usa Keycloak, permite esa ruta en la configuración de seguridad del Gateway (`permitAll` para `/api/v1/puntos/**`, antes de la regla que autentica el resto). Un `GET /api/v1/puntos` por el Gateway, sin token, responde `200`.
+
+### Pregunta 2 — Kafka (5 puntos)
+
+1. **Configuración de Kafka (3 ptos).** En `<tunombre>-fidelidad-ms-dev.yml` agrega `spring.kafka`: servidor de arranque, serializador de la llave y del valor del productor, `group-id` del consumidor, `auto-offset-reset`, deserializador del valor con `ErrorHandlingDeserializer`, tipo por defecto y paquete confiable de tu clase `PuntosEvento`, y el nombre del topic en la propiedad `app.kafka.topic.eventos`. En Kafka UI el grupo `<tunombre>-fidelidad-ms` aparece en estado **Stable**.
+2. **Topic y mensaje (2 ptos).** El Kafka de este entorno **no crea topics automáticamente**: créalo (`fidelidad-eventos`) desde Kafka UI o por comando. Haz el `POST` válido de la Tabla 2 y muestra en Kafka UI el mensaje `puntos.solicitados` dentro del topic.
+
+### Pregunta 3 — Saga (6 puntos)
+
+1. **Camino feliz e idempotencia (3 ptos: 2 + 1).** Con el `POST` válido, `GET /api/v1/puntos` muestra el registro en `ACREDITADO`. Después, desde Kafka UI, vuelve a producir en el topic el mismo mensaje `puntos.solicitados` (misma `referencia`): la tabla `puntos` sigue teniendo **una sola fila** para esa referencia.
+2. **Compensación (3 ptos).** Con el `POST` que dispara el fallo, el registro queda en `CANCELADO` y en Kafka UI se ve el mensaje `puntos.fallidos`. El microservicio no se cae ni deja el registro en `PENDIENTE`.
+
+### Pregunta 4 — Grafana (6 puntos)
+
+Tu objetivo es un panel que dice **ACTIVO** o **CAÍDO** según el estado de `<tunombre>-fidelidad-ms`.
+
+**Figura 2. Prototipo del panel**
+
+```text
++-----------------------------------+
+| Estado de <tunombre>-fidelidad-ms |
++-----------------------------------+
+|                                   |
+|               ACTIVO              |
+|           (fondo verde)           |
+|                                   |
++-----------------------------------+
+```
+
+1. **Prometheus ve el microservicio (1 pto).** En la página *Targets* de Prometheus, `<tunombre>-fidelidad-ms` aparece en estado **UP**. No lo configuras: Prometheus lo descubre solo por Eureka; compruébalo.
+2. **Consulta del panel (2 ptos).** En Grafana crea un panel de tipo **Stat** con la fuente Prometheus y una consulta que devuelva `1` cuando el microservicio está arriba y `0` cuando no. Eureka escribe el nombre de la aplicación en mayúsculas, así que compara sin distinguir mayúsculas:
+
+   ```text
+   max(up{application=~"(?i)<tunombre>-fidelidad-ms"}) or vector(0)
+   ```
+
+3. **Mapeo de valores (1 pto).** `1` se muestra como **ACTIVO** en verde y `0` como **CAÍDO** en rojo (*Value mappings* y color del panel).
+4. **Apagar (1 pto).** Detén `<tunombre>-fidelidad-ms`: el panel pasa a **CAÍDO**. Puede tardar hasta 2 minutos, porque Eureka retiene la instancia un tiempo antes de olvidarla.
+5. **Encender (1 pto).** Vuelve a iniciar `<tunombre>-fidelidad-ms`: el panel regresa a **ACTIVO**.
+
+## 5. Calificación
+
+**Tabla 3. Puntaje por ítem**
+
+| Pregunta | Ítem | Puntos | Puntaje obtenido |
+|---|---|---|---|
+| 1 | Postgres y migración `V1__crear_puntos.sql` | 1 |  |
+| 1 | Config Server y Eureka de `<tunombre>-fidelidad-ms` | 1 |  |
+| 1 | Ruta del Gateway y `permitAll` para `/api/v1/puntos` | 1 |  |
+| 2 | Configuración de Kafka y grupo `<tunombre>-fidelidad-ms` estable | 3 |  |
+| 2 | Topic `fidelidad-eventos` y mensaje `puntos.solicitados` en Kafka UI | 2 |  |
+| 3 | Camino feliz: el registro llega a `ACREDITADO` | 2 |  |
+| 3 | Idempotencia: una sola fila en `puntos` | 1 |  |
+| 3 | Compensación: puntos > 1000 deja `CANCELADO` | 3 |  |
+| 4 | Target UP de `<tunombre>-fidelidad-ms` en Prometheus | 1 |  |
+| 4 | Consulta del panel para `<tunombre>-fidelidad-ms` | 2 |  |
+| 4 | Mapeo ACTIVO / CAÍDO de `<tunombre>-fidelidad-ms` | 1 |  |
+| 4 | Apagar `<tunombre>-fidelidad-ms`: el panel marca CAÍDO | 1 |  |
+| 4 | Encender `<tunombre>-fidelidad-ms`: el panel marca ACTIVO | 1 |  |
+|  | **Total** | **20** |  |
+
+Los ítems de apagar y encender solo se califican si la consulta del panel funciona; si no, valen 0 sin descontar otra vez el mismo error.
+
+**Tabla 4. Qué revisa el docente en vivo**
+
+| Pregunta | Qué mira |
+|---|---|
+| 1 | `docker ps`, el archivo `<tunombre>-fidelidad-ms-dev.yml`, el panel de Eureka y la llamada por el Gateway |
+| 2 | Kafka UI: el grupo `<tunombre>-fidelidad-ms`, el topic `fidelidad-eventos` y el mensaje `puntos.solicitados` |
+| 3 | La tabla `puntos` y los mensajes del topic en Kafka UI, con el `POST` válido, el repetido y el de fallo |
+| 4 | Prometheus (*Targets*) y el panel de Grafana con el microservicio encendido, apagado y otra vez encendido |
+
+**Tabla 5. Tiempo sugerido**
+
+| Pregunta | Minutos |
+|---|---|
+| 1 Base | 10 |
+| 2 Kafka | 20 |
+| 3 Saga | 25 |
+| 4 Grafana | 35 |
+| Margen y revisión en vivo | 10 |

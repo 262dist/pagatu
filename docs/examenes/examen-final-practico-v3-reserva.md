@@ -1,0 +1,177 @@
+# Examen final práctico de Distribuidas — Variante 3: `<tunombre>-reserva-ms`
+
+## 1. Propósito
+
+Demuestras que sabes **sumar un microservicio nuevo a un sistema distribuido que ya funciona**: lo registras, lo conectas por Kafka, lo haces tolerante a fallos con una saga y compruebas desde Grafana si está activo o caído. Lo creas desde cero, pequeño y con un comportamiento acotado, y lo haces funcionar de punta a punta.
+
+## 2. Reglas
+
+- **Duración:** 100 minutos. **Puntaje:** 20 puntos. **Sin IA.**
+- **Se construye sobre tu proyecto grupal**, no sobre `pagatu`: usas el Config Server, Eureka, Gateway, Kafka, Prometheus y Grafana de tu propio sistema. Los puertos de este documento son los de referencia de `pagatu`; cámbialos por los de tu proyecto si son distintos.
+- **El nombre lleva tu nombre.** `<tunombre>` es tu nombre y apellido en minúsculas, sin tildes ni espacios (por ejemplo `angelsullon`). El artefacto, `spring.application.name`, el archivo del Config Server, la ruta del Gateway, el `group-id` y el contenedor de Postgres usan ese prefijo. Un microservicio sin tu nombre no se califica.
+- **Sin seguridad:** el examen no usa Keycloak ni JWT. Tu microservicio no lleva Spring Security.
+- Tu microservicio nuevo **no depende de ningún otro microservicio** del sistema: la saga ocurre dentro de él, usando Kafka como bus.
+- Un ítem se califica **funcionando en vivo**. Si no lo puedes demostrar funcionando, vale 0.
+- Al terminar, el docente pasa por tu equipo y revisa cada ítem en vivo (Tabla 4).
+
+## 3. Qué construyes
+
+No recibes código. Creas el microservicio `<tunombre>-reserva-ms` **desde cero** dentro de tu proyecto, igual que creaste los demás: desde Spring Initializr, con las dependencias que usan tus otros microservicios más Spring for Apache Kafka. Es pequeño: una entidad, un repositorio, un controlador, un productor y un consumidor.
+
+**Comportamiento que debe cumplir:**
+
+1. `POST /api/v1/reservas` recibe los datos, publica el evento `reserva.solicitada` en el topic (con la `referencia` como llave del mensaje) y responde `202 Accepted`. No guarda nada todavía.
+2. El consumidor del mismo microservicio recibe `reserva.solicitada` y registra la fila en estado `PENDIENTE`. Si esa `referencia` ya existe, ignora el mensaje.
+3. Si el dato cumple el disparador de fallo (Tabla 2), la compensación deja la fila en `CANCELADA` y publica `reserva.fallida`. Si no, la deja en `CONFIRMADA` y publica `reserva.confirmada`.
+4. `GET /api/v1/reservas` lista las filas con su estado.
+
+**Tabla 1. Datos que debes usar**
+
+| Dato | Valor |
+|---|---|
+| Nombre del microservicio (`spring.application.name` y artefacto de Initializr) | `<tunombre>-reserva-ms` |
+| Puerto del microservicio | `8090` (referencial) |
+| Base de datos PostgreSQL | `pagatu_reserva_db` (usuario `pagatu`, clave `pagatu`), puerto de host `15439` (referencial) |
+| Topic de Kafka | `reserva-eventos` |
+| `group-id` del consumidor | `<tunombre>-reserva-ms` |
+| Clase del evento (la creas tú, en el paquete de tu ms) | `ReservaEvento`, con `tipo`, `referencia` y los campos del `POST` |
+| Ruta del recurso | `/api/v1/reservas` |
+
+**Figura 1. Saga dentro de `<tunombre>-reserva-ms`**
+
+```mermaid
+flowchart TB
+    A["POST /api/v1/reservas"] -->|"202 Accepted"| B["Productor publica<br/>reserva.solicitada"]
+    B --> K[("Topic reserva-eventos")]
+    K --> C["Consumidor del mismo ms<br/>registra en PENDIENTE"]
+    C -->|"dato válido"| D["CONFIRMADA<br/>publica reserva.confirmada"]
+    C -->|"cumple el disparador de fallo"| E["Compensación: CANCELADA<br/>publica reserva.fallida"]
+    D --> K
+    E --> K
+```
+
+**Tabla 2. Estados, eventos y disparador de fallo**
+
+| Concepto | Valor |
+|---|---|
+| Evento de entrada | `reserva.solicitada` |
+| Estado inicial | `PENDIENTE` |
+| Camino feliz | `CONFIRMADA` y evento `reserva.confirmada` |
+| Camino de fallo (compensación) | `CANCELADA` y evento `reserva.fallida` |
+| Falla cuando | `recurso` es exactamente `AGOTADO` |
+
+El `POST` válido recibe, por ejemplo:
+
+```json
+{ "referencia": "RES-001", "recurso": "Sala A", "cantidad": 2 }
+```
+
+y el que dispara el fallo:
+
+```json
+{ "referencia": "RES-002", "recurso": "AGOTADO", "cantidad": 2 }
+```
+
+La respuesta es `202 Accepted`: el resultado final se consulta con `GET /api/v1/reservas` unos segundos después. Las pruebas de la saga las haces **directo al puerto del microservicio** (`http://localhost:8090`); solo el ítem del Gateway usa el Gateway.
+
+## 4. Preguntas
+
+### Pregunta 1 — Base del microservicio (3 puntos)
+
+1. **Base de datos (1 pto).** Levanta un contenedor PostgreSQL propio (`compose-dev.yml`, contenedor `<tunombre>-postgres-reserva-dev`, puerto de host `15439`) y crea la migración Flyway `V1__crear_reservas.sql` en `src/main/resources/db/migration`. Pega este script dentro de ese archivo; al arrancar el ms, Flyway crea la tabla `reservas`:
+
+   ```sql
+   CREATE TABLE reservas (
+       id           BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+       referencia   VARCHAR(40) NOT NULL,
+       recurso      VARCHAR(80) NOT NULL,
+       cantidad     INTEGER NOT NULL,
+       estado       VARCHAR(20) NOT NULL,
+       creado_en    TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP,
+       CONSTRAINT uk_reservas_referencia UNIQUE (referencia)
+   );
+   ```
+
+   La restricción `UNIQUE` sobre `referencia` es la que evita filas duplicadas en la Pregunta 3.
+2. **Configuración centralizada y registro (1 pto).** Crea `<tunombre>-reserva-ms-dev.yml` en el repositorio del Config Server con el puerto, el datasource, `ddl-auto: validate`, Flyway, la exposición de Actuator (`health,info,metrics,prometheus`) y Eureka (`hostname: localhost`). El microservicio que creaste arranca leyendo ese archivo y aparece en el panel de Eureka.
+3. **Gateway (1 pto).** Agrega la ruta `lb://<tunombre>-reserva-ms` con `Path=/api/v1/reservas/**`. Como el examen no usa Keycloak, permite esa ruta en la configuración de seguridad del Gateway (`permitAll` para `/api/v1/reservas/**`, antes de la regla que autentica el resto). Un `GET /api/v1/reservas` por el Gateway, sin token, responde `200`.
+
+### Pregunta 2 — Kafka (5 puntos)
+
+1. **Configuración de Kafka (3 ptos).** En `<tunombre>-reserva-ms-dev.yml` agrega `spring.kafka`: servidor de arranque, serializador de la llave y del valor del productor, `group-id` del consumidor, `auto-offset-reset`, deserializador del valor con `ErrorHandlingDeserializer`, tipo por defecto y paquete confiable de tu clase `ReservaEvento`, y el nombre del topic en la propiedad `app.kafka.topic.eventos`. En Kafka UI el grupo `<tunombre>-reserva-ms` aparece en estado **Stable**.
+2. **Topic y mensaje (2 ptos).** El Kafka de este entorno **no crea topics automáticamente**: créalo (`reserva-eventos`) desde Kafka UI o por comando. Haz el `POST` válido de la Tabla 2 y muestra en Kafka UI el mensaje `reserva.solicitada` dentro del topic.
+
+### Pregunta 3 — Saga (6 puntos)
+
+1. **Camino feliz e idempotencia (3 ptos: 2 + 1).** Con el `POST` válido, `GET /api/v1/reservas` muestra el registro en `CONFIRMADA`. Después, desde Kafka UI, vuelve a producir en el topic el mismo mensaje `reserva.solicitada` (misma `referencia`): la tabla `reservas` sigue teniendo **una sola fila** para esa referencia.
+2. **Compensación (3 ptos).** Con el `POST` que dispara el fallo, el registro queda en `CANCELADA` y en Kafka UI se ve el mensaje `reserva.fallida`. El microservicio no se cae ni deja el registro en `PENDIENTE`.
+
+### Pregunta 4 — Grafana (6 puntos)
+
+Tu objetivo es un panel que dice **ACTIVO** o **CAÍDO** según el estado de `<tunombre>-reserva-ms`.
+
+**Figura 2. Prototipo del panel**
+
+```text
++----------------------------------+
+| Estado de <tunombre>-reserva-ms  |
++----------------------------------+
+|                                  |
+|              ACTIVO              |
+|          (fondo verde)           |
+|                                  |
++----------------------------------+
+```
+
+1. **Prometheus ve el microservicio (1 pto).** En la página *Targets* de Prometheus, `<tunombre>-reserva-ms` aparece en estado **UP**. No lo configuras: Prometheus lo descubre solo por Eureka; compruébalo.
+2. **Consulta del panel (2 ptos).** En Grafana crea un panel de tipo **Stat** con la fuente Prometheus y una consulta que devuelva `1` cuando el microservicio está arriba y `0` cuando no. Eureka escribe el nombre de la aplicación en mayúsculas, así que compara sin distinguir mayúsculas:
+
+   ```text
+   max(up{application=~"(?i)<tunombre>-reserva-ms"}) or vector(0)
+   ```
+
+3. **Mapeo de valores (1 pto).** `1` se muestra como **ACTIVO** en verde y `0` como **CAÍDO** en rojo (*Value mappings* y color del panel).
+4. **Apagar (1 pto).** Detén `<tunombre>-reserva-ms`: el panel pasa a **CAÍDO**. Puede tardar hasta 2 minutos, porque Eureka retiene la instancia un tiempo antes de olvidarla.
+5. **Encender (1 pto).** Vuelve a iniciar `<tunombre>-reserva-ms`: el panel regresa a **ACTIVO**.
+
+## 5. Calificación
+
+**Tabla 3. Puntaje por ítem**
+
+| Pregunta | Ítem | Puntos | Puntaje obtenido |
+|---|---|---|---|
+| 1 | Postgres y migración `V1__crear_reservas.sql` | 1 |  |
+| 1 | Config Server y Eureka de `<tunombre>-reserva-ms` | 1 |  |
+| 1 | Ruta del Gateway y `permitAll` para `/api/v1/reservas` | 1 |  |
+| 2 | Configuración de Kafka y grupo `<tunombre>-reserva-ms` estable | 3 |  |
+| 2 | Topic `reserva-eventos` y mensaje `reserva.solicitada` en Kafka UI | 2 |  |
+| 3 | Camino feliz: el registro llega a `CONFIRMADA` | 2 |  |
+| 3 | Idempotencia: una sola fila en `reservas` | 1 |  |
+| 3 | Compensación: AGOTADO deja `CANCELADA` | 3 |  |
+| 4 | Target UP de `<tunombre>-reserva-ms` en Prometheus | 1 |  |
+| 4 | Consulta del panel para `<tunombre>-reserva-ms` | 2 |  |
+| 4 | Mapeo ACTIVO / CAÍDO de `<tunombre>-reserva-ms` | 1 |  |
+| 4 | Apagar `<tunombre>-reserva-ms`: el panel marca CAÍDO | 1 |  |
+| 4 | Encender `<tunombre>-reserva-ms`: el panel marca ACTIVO | 1 |  |
+|  | **Total** | **20** |  |
+
+Los ítems de apagar y encender solo se califican si la consulta del panel funciona; si no, valen 0 sin descontar otra vez el mismo error.
+
+**Tabla 4. Qué revisa el docente en vivo**
+
+| Pregunta | Qué mira |
+|---|---|
+| 1 | `docker ps`, el archivo `<tunombre>-reserva-ms-dev.yml`, el panel de Eureka y la llamada por el Gateway |
+| 2 | Kafka UI: el grupo `<tunombre>-reserva-ms`, el topic `reserva-eventos` y el mensaje `reserva.solicitada` |
+| 3 | La tabla `reservas` y los mensajes del topic en Kafka UI, con el `POST` válido, el repetido y el de fallo |
+| 4 | Prometheus (*Targets*) y el panel de Grafana con el microservicio encendido, apagado y otra vez encendido |
+
+**Tabla 5. Tiempo sugerido**
+
+| Pregunta | Minutos |
+|---|---|
+| 1 Base | 10 |
+| 2 Kafka | 20 |
+| 3 Saga | 25 |
+| 4 Grafana | 35 |
+| Margen y revisión en vivo | 10 |
