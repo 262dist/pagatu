@@ -89,3 +89,4 @@ secrets/
 # su enunciado y su ficha. Las variantes de examen (envío, fidelidad, reserva) no se suben nunca.
 docs/examenes/*
 !docs/examenes/*notificacion*
+docs/examenes/~$*

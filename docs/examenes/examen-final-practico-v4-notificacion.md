@@ -141,19 +141,19 @@ Tu objetivo es un panel que dice **ACTIVO** o **CAÍDO** según el estado de `<t
 
 | Pregunta | Ítem | Puntos | Puntaje obtenido |
 |---|---|---|---|
-| 1 | Base de datos y migración | 1 |  |
-| 1 | Configuración centralizada y Eureka | 1 |  |
-| 1 | Ruta del Gateway y `permitAll` | 1 |  |
-| 2 | Configuración de Kafka y grupo estable | 3 |  |
-| 2 | Topic y mensaje en Kafka UI | 2 |  |
-| 3 | Camino feliz | 2 |  |
-| 3 | Idempotencia (una sola fila) | 1 |  |
-| 3 | Compensación | 3 |  |
-| 4 | Target UP en Prometheus | 1 |  |
-| 4 | Consulta del panel | 2 |  |
-| 4 | Mapeo ACTIVO / CAÍDO | 1 |  |
-| 4 | Apagar: el panel marca CAÍDO | 1 |  |
-| 4 | Encender: el panel marca ACTIVO | 1 |  |
+| 1 | Postgres y migración `V1__crear_notificaciones.sql` | 1 |  |
+| 1 | Config Server y Eureka de `<tunombre>-notificacion-ms` | 1 |  |
+| 1 | Ruta del Gateway y `permitAll` para `/api/v1/notificaciones` | 1 |  |
+| 2 | Configuración de Kafka y grupo `<tunombre>-notificacion-ms` estable | 3 |  |
+| 2 | Topic `notificacion-eventos` y mensaje `notificacion.solicitada` en Kafka UI | 2 |  |
+| 3 | Camino feliz: el registro llega a `ENVIADA` | 2 |  |
+| 3 | Idempotencia: una sola fila en `notificaciones` | 1 |  |
+| 3 | Compensación: INVALIDO deja `CANCELADA` | 3 |  |
+| 4 | Target UP de `<tunombre>-notificacion-ms` en Prometheus | 1 |  |
+| 4 | Consulta del panel para `<tunombre>-notificacion-ms` | 2 |  |
+| 4 | Mapeo ACTIVO / CAÍDO de `<tunombre>-notificacion-ms` | 1 |  |
+| 4 | Apagar `<tunombre>-notificacion-ms`: el panel marca CAÍDO | 1 |  |
+| 4 | Encender `<tunombre>-notificacion-ms`: el panel marca ACTIVO | 1 |  |
 |  | **Total** | **20** |  |
 
 Los ítems de apagar y encender solo se califican si la consulta del panel funciona; si no, valen 0 sin descontar otra vez el mismo error.
